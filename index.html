@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>India's Geography Quiz</title>
+    <meta name="description"
+        content="Master India's borders, oceans, and geography with this interactive 75-question quiz.">
+
+    <!-- WhatsApp & Social Media Preview Tags -->
+    <meta property="og:title" content="🇮🇳 India's Geography Quiz Challenge">
+    <meta property="og:description"
+        content="Can you answer these 75 questions about India's borders and oceans? Test your knowledge now! 5 Sets | 3 Difficulty Levels.">
+    <meta property="og:image"
+        content="https://upload.wikimedia.org/wikipedia/commons/b/cc/India_relief_location_map.jpg">
+    <!-- Default placeholder map -->
+    <meta property="og:url" content="">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header class="quiz-header">
+            <div class="header-content">
+                <h1>🇮🇳 India's Geography Quiz</h1>
+                <p class="subtitle">75 Questions | 5 Sets | 3 Levels</p>
+            </div>
+            <div class="timer-display">
+                <span class="timer-icon">⏱️</span>
+                <span class="timer-text" id="timerText">00:00:00</span>
+                <span class="timer-status" id="timerStatus"></span>
+            </div>
+        </header>
+
+        <!-- Simplified Control Panel -->
+        <div class="control-panel">
+            <!-- Row 1: Filters -->
+            <div class="filter-row">
+                <div class="control-group">
+                    <label for="setFilter">Set:</label>
+                    <select id="setFilter" class="control-select">
+                        <option value="all">All (75)</option>
+                        <option value="1">Set 1 (15)</option>
+                        <option value="2">Set 2 (15)</option>
+                        <option value="3">Set 3 (15)</option>
+                        <option value="4">Set 4 (15)</option>
+                        <option value="5">Set 5 (15)</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="difficultyFilter">Level:</label>
+                    <select id="difficultyFilter" class="control-select">
+                        <option value="all">All</option>
+                        <option value="easy">Easy</option>
+                        <option value="moderate">Moderate</option>
+                        <option value="tough">Tough</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="sectionFilter">Topic:</label>
+                    <select id="sectionFilter" class="control-select">
+                        <option value="all">All</option>
+                        <option value="borders">Borders</option>
+                        <option value="oceans">Oceans</option>
+                        <option value="map">Map</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Row 2: Actions -->
+            <div class="action-row">
+                <button id="pauseBtn" class="control-btn">⏸️ Pause</button>
+                <button id="scoreCardBtn" class="control-btn">📊 Score</button>
+                <button id="showAnswersBtn" class="control-btn">👁️ Answers</button>
+                <button id="resetBtn" class="control-btn">🔄 Reset</button>
+            </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="stats-container">
+            <div class="progress-container">
+                <div class="progress-track">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                <span class="progress-text" id="progressText">0/75 Answered</span>
+            </div>
+        </div>
+
+        <!-- Quiz Container -->
+        <div id="quizContainer" class="quiz-container"></div>
+
+        <!-- Pause Overlay -->
+        <div id="pauseOverlay" class="pause-overlay" style="display: none;">
+            <div class="pause-content">
+                <h2>⏸️ Quiz Paused</h2>
+                <p>Take a break! Click Resume when ready.</p>
+                <button id="resumeBtn" class="control-btn resume-btn">▶️ Resume</button>
+            </div>
+        </div>
+
+        <!-- Score Card Modal -->
+        <div id="scoreCardModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close-modal" id="closeScoreCard">&times;</span>
+                <h2>📊 Current Score</h2>
+                <div id="scoreCardContent"></div>
+                <button id="continueQuizBtn" class="control-btn">Continue Quiz</button>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div id="resultsSection" class="results-section" style="display: none;">
+            <h2>🎉 Quiz Complete!</h2>
+            <div id="scoreDisplay" class="score-display"></div>
+            <div class="results-actions">
+                <button id="reviewBtn" class="control-btn">📝 Review</button>
+                <button id="retakeBtn" class="control-btn">🔄 Retake</button>
+            </div>
+        </div>
+
+        <!-- Answer Key Section -->
+        <div id="answerKeySection" class="answer-key-section">
+            <h2>📋 Answer Key</h2>
+            <div id="answerKeyContent"></div>
+        </div>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
